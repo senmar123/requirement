@@ -1,0 +1,101 @@
+Business Request: Card Member Profile REST API
+The business team asks Engineering to build a Card Member Profile REST API. 
+It will be the single source of truth for a card member’s profile and all cards linked to that member, where one member can hold many cards.
+
+Business problem and objective
+Today member and card details are spread across several systems, with no single view of a member and all of their cards. This slows onboarding and card enrollment, causes inconsistent data at checkout, and forces servicing agents to search multiple tools.
+Objectives:
+• One trusted profile per card member, with every linked card visible in one place
+• Let a member add, update, set a default for, and remove cards without creating duplicate profiles
+• Lower servicing handle time and reduce data errors at checkout
+
+Scope
+In scope:
+• Create, view, update and close a card member profile
+• Manage the member’s contact details, addresses and communication preferences
+• Link multiple cards to one member; add, view, update, set default and remove a card
+• Look up a member by member ID, email or external customer ID
+• Change member status (Active, Suspended, Closed)
+• Audit trail of who changed what and when
+Out of scope (this phase):
+• Card issuing, payments, authorizations or transaction history
+• Storing full card numbers or security codes (cards are referenced by token only)
+• Member-facing UI screens (channels consume the API)
+• Migration of historical data from legacy systems (separate request)
+
+Application Architecture:
+controller
+service
+service.impl
+repository
+entity
+dto.request
+dto.response
+mapper
+exception
+config
+security
+validation
+constants
+
+Technology Stack:
+Java 21
+Spring Boot 3.x
+gradle
+Spring Web
+Spring Data JPA
+Hibernate
+MySQL 8.x
+Jakarta Bean Validation
+Lombok only where it improves readability
+Spring Boot Actuator
+Micrometer
+lombok
+SLF4J / Logback
+Springdoc OpenAPI
+Docker and Docker Compose
+
+Member Data Model
+member_id (Primary Key)
+first_name
+middle_name
+last_name
+date_of_birth
+email
+phone_number
+member_status
+created_at
+updated_at
+created_by
+updated_by
+
+Member Address
+address_id (Primary Key)
+member_id (Foreign Key)
+address_type
+address_line1
+address_line2
+city
+state
+postal_code
+country
+created_at
+updated_at
+
+Member Card Reference
+card_reference_id (Primary Key)
+member_id (Foreign Key)
+card_number
+card_status
+created_at
+
+API Standards
+Use consistent REST API design.
+Include:
+Appropriate HTTP status codes.
+Request and response DTOs.
+Validation annotations.
+Standard error response format.
+Request correlation ID.
+OpenAPI documentation.
+API examples.
